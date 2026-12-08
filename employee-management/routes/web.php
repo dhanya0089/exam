@@ -1,0 +1,14 @@
+<?php
+
+use Illuminate\Support\Facades\Route;
+
+Route::get('/', function () {
+    return view('welcome');
+});
+
+Auth::routes();
+
+Route::get('/home', [App\Http\Controllers\HomeController::class, 'index'])->name('home');
+Route::get('/emplist', [App\Http\Controllers\AdminController::class, 'index'])->name('emplist');
+Route::get('/addemp', [App\Http\Controllers\AdminController::class, 'create'])->name('addemp');
+Route::post('/saveemp', [App\Http\Controllers\AdminController::class, 'create'])->name('saveemp');
